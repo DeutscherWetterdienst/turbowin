@@ -2,6 +2,10 @@
 
 TurboWin is software for collecting high-quality, real-time meteorological observation data on ships.
 
+## Downloads
+
+Archived KNMI TurboWin downloads are available from the [DWD download server](https://download.dwd.de/pub/turbowin/archive/knmi/binaries/).
+
 ## Repository policy
 
 This repository contains source code, build scripts, documentation, and required runtime resources.
