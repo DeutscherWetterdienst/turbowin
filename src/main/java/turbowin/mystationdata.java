@@ -108,8 +108,8 @@ public final class mystationdata extends javax.swing.JFrame {
 
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
     setTitle("Station data");
-    setMinimumSize(new java.awt.Dimension(1000, 700));
-    setPreferredSize(new java.awt.Dimension(1000, 700));
+    setMinimumSize(new java.awt.Dimension(1000, 800));
+    setPreferredSize(new java.awt.Dimension(1000, 800));
     setResizable(false);
 
     jButton1.setText("OK");
