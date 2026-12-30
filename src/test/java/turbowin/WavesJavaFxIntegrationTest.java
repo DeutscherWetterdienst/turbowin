@@ -156,7 +156,8 @@ public class WavesJavaFxIntegrationTest extends AbstractUiTest {
               default -> throw new AssertionError();
             };
         FrameFixture swell = WindowFinder.findFrame(new FrameTitleMatcher(title)).using(robot());
-        swell.button(JButtonMatcher.withText("Back")).click();
+        var back = swell.button(JButtonMatcher.withText("Back")).target();
+        SwingUtilities.invokeAndWait(back::doClick);
         DialogFixture waves =
             WindowFinder.findDialog(new DialogTitleMatcher("Waves")).using(robot());
         CloudCoverFxTestSupport.awaitScene((JDialog) waves.target());
