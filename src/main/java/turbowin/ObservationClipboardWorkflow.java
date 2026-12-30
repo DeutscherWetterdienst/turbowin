@@ -13,7 +13,8 @@ final class ObservationClipboardWorkflow {
   private ObservationClipboardWorkflow() {}
 
   static void writeFm13(Clipboard clipboard, String observation) {
-    ObservationClipboardWriter.write(clipboard, observation);
+    ObservationClipboardWriter.write(
+        clipboard, gtsHeading.prependTo(observation, DateTimeModel.YY_code, DateTimeModel.GG_code));
     ImmtLogWorkflow.start();
     ObservationStateResetter.resetValues();
     ObservationScreenResetWorkflow.refresh();

@@ -6495,6 +6495,7 @@ public class main extends javax.swing.JFrame {
   public static String imo_number = ""; // meta data
   // public static String call_sign                           = "";                     // meta data
   // public static String masked_call_sign                    = "";                     // meta data
+  static GtsHeading gtsHeading = GtsHeading.EMPTY;
   public static String station_ID = ""; // meta data
   public static String time_zone_computer = ""; // meta data
   public static String recruiting_country = ""; // meta data

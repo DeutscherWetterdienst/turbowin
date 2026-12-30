@@ -105,17 +105,34 @@ final class ConfigurationManager {
     configuratie_regels[88] =
         main.EUCAWS_OBS_ID_TXT + String.valueOf(main.eucaws_obs_id); // boolean
     configuratie_regels[89] = main.CUSTOM_USERNAME_TXT + main.custom_smtp_username;
+    GtsHeading heading = gtsHeading;
+    configuratie_regels[90] = heading.ttaaii().isEmpty() ? null : GTS_TTAAII + heading.ttaaii();
+    configuratie_regels[91] = heading.cccc().isEmpty() ? null : GTS_CCCC + heading.cccc();
   }
 
   static void applyConfigurationLines() {
     applyConfiguration(parseConfigurationLines(main.configuratie_regels));
   }
 
+  private static final String GTS_TTAAII = "gts ttaaii         : ";
+  private static final String GTS_CCCC = "gts cccc           : ";
+
   static ConfigurationSettings parseConfigurationLines(String[] lines) {
+    String ttaaii = null;
+    String cccc = null;
     ConfigurationSettings settings = new ConfigurationSettings();
     for (int teller = 0; teller < Math.min(lines.length, MAX_AANTAL_CONFIGURATIEREGELS); teller++) {
       if ((lines[teller] != null) && (lines[teller].compareTo("") != 0)) {
         try {
+          if (lines[teller].startsWith(GTS_TTAAII)) {
+            ttaaii = ConfigurationLineParser.value(lines[teller]);
+            continue;
+          }
+          if (lines[teller].startsWith(GTS_CCCC)) {
+            cccc = ConfigurationLineParser.value(lines[teller]);
+            continue;
+          }
+
           // ship name
           if (ConfigurationLineMatcher.contains(lines[teller], SHIP_NAME_TXT)) {
             // zo ja, dan staat op een bepaalde pos (achter de : ) de inhoud
@@ -695,6 +712,10 @@ final class ConfigurationManager {
       } // if ((lines[teller] != null) etc.
     } // for (teller = 0; teller < MAX_AANTAL_CONFIGURATIEREGELS; teller++)
 
+    if (ttaaii != null || cccc != null || !settings.isEmpty()) {
+      GtsHeading heading = new GtsHeading(ttaaii == null ? "" : ttaaii, cccc == null ? "" : cccc);
+      settings.add(heading, parsed -> gtsHeading = parsed);
+    }
     return settings;
   }
 

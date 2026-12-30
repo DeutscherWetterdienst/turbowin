@@ -32,6 +32,7 @@ public class ObservationEmailWorkflowPreparationTest {
     String originalAutomaticMode = main.APTR_AWSR_send_method;
     String originalFormat = main.obs_format;
     String originalBody = main.obs_write;
+    GtsHeading originalHeading = main.gtsHeading;
     String originalSubject = main.obs_email_subject;
     String originalRecipient = main.obs_email_recipient;
     String originalSender = main.your_custom_address;
@@ -48,7 +49,8 @@ public class ObservationEmailWorkflowPreparationTest {
       main.email_send_mode = main.EMAIL_SEND_CUSTOM;
       main.APTR_AWSR_send_method = "unknown";
       main.obs_format = main.FORMAT_FM13;
-      main.obs_write = "FM13 body";
+      main.obs_write = "BBXX SHIP 2412/ 99340 =";
+      main.gtsHeading = new GtsHeading("SMVF01", "LIMM");
       main.obs_email_subject = "Observation ddhhmm";
       main.obs_email_recipient = "to@example.org";
       main.your_custom_address = "from@example.org";
@@ -67,7 +69,8 @@ public class ObservationEmailWorkflowPreparationTest {
 
       assertEquals(0, result.status());
       assertEquals("Observation 241200", result.request().subject());
-      assertEquals("FM13 body", result.request().body());
+      assertEquals("SMVF01 LIMM 241200\nBBXX\nSHIP 2412/ 99340 =", result.request().body());
+      assertEquals("BBXX SHIP 2412/ 99340 =", main.obs_write);
       assertEquals("to@example.org", result.request().recipient());
       assertEquals("null", result.request().password());
     } finally {
@@ -75,6 +78,7 @@ public class ObservationEmailWorkflowPreparationTest {
       main.APTR_AWSR_send_method = originalAutomaticMode;
       main.obs_format = originalFormat;
       main.obs_write = originalBody;
+      main.gtsHeading = originalHeading;
       main.obs_email_subject = originalSubject;
       main.obs_email_recipient = originalRecipient;
       main.your_custom_address = originalSender;

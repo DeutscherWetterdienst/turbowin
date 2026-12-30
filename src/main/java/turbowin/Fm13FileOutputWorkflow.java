@@ -16,6 +16,7 @@ final class Fm13FileOutputWorkflow {
     // info", JOptionPane.INFORMATION_MESSAGE);
 
     // pop-up the file chooser dialog box
+    String bulletin = gtsHeading.prependTo(obs_write, DateTimeModel.YY_code, DateTimeModel.GG_code);
     JFileChooser chooser = new JFileChooser();
     int result = chooser.showSaveDialog(owner);
     if (result == JFileChooser.APPROVE_OPTION) {
@@ -26,7 +27,7 @@ final class Fm13FileOutputWorkflow {
         protected Boolean doInBackground() throws Exception {
           boolean obs_written_ok = true;
 
-          obs_written_ok = ObservationFileWriter.write(new File(owner.output_file), obs_write);
+          obs_written_ok = ObservationFileWriter.write(new File(owner.output_file), bulletin);
 
           return obs_written_ok;
         } // protected Void doInBackground() throws Exception

@@ -65,7 +65,7 @@ final class ObservationEmailWorkflowPreparation {
                     && !obs_101_email.equals(FORMAT_101_ATTACHEMENT)
                 ? get_format_101_obs_from_file()
                 : "",
-            obs_write,
+            gtsHeading.prependTo(obs_write, DateTimeModel.YY_code, DateTimeModel.GG_code),
             parameters.subject(),
             DateTimeModel.YY_code,
             DateTimeModel.GG_code);

@@ -47,6 +47,10 @@ public final class mystationdata extends javax.swing.JFrame {
     jLabel2 = new javax.swing.JLabel();
     jTextField2 = new javax.swing.JTextField();
     jTextField10 = new javax.swing.JTextField();
+    gtsTtaaiiLabel = new javax.swing.JLabel();
+    gtsTtaaii = new javax.swing.JTextField();
+    gtsCcccLabel = new javax.swing.JLabel();
+    gtsCccc = new javax.swing.JTextField();
     jLabel24 = new javax.swing.JLabel();
     jLabel5 = new javax.swing.JLabel();
     jPanel2 = new javax.swing.JPanel();
@@ -132,6 +136,11 @@ public final class mystationdata extends javax.swing.JFrame {
 
     jLabel24.setText("station ID*");
 
+    gtsTtaaiiLabel.setLabelFor(gtsTtaaii);
+    gtsTtaaiiLabel.setText("GTS TTAAii");
+    gtsCcccLabel.setLabelFor(gtsCccc);
+    gtsCcccLabel.setText("GTS CCCC");
+
     javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
     jPanel1.setLayout(jPanel1Layout);
     jPanel1Layout.setHorizontalGroup(
@@ -149,6 +158,8 @@ public final class mystationdata extends javax.swing.JFrame {
                                 javax.swing.GroupLayout.DEFAULT_SIZE,
                                 javax.swing.GroupLayout.DEFAULT_SIZE,
                                 Short.MAX_VALUE)
+                            .addComponent(gtsTtaaiiLabel)
+                            .addComponent(gtsCcccLabel)
                             .addComponent(
                                 jLabel24,
                                 javax.swing.GroupLayout.PREFERRED_SIZE,
@@ -170,7 +181,9 @@ public final class mystationdata extends javax.swing.JFrame {
                                 335,
                                 Short.MAX_VALUE)
                             .addComponent(jTextField2)
-                            .addComponent(jTextField10))
+                            .addComponent(jTextField10)
+                            .addComponent(gtsTtaaii)
+                            .addComponent(gtsCccc))
                     .addContainerGap()));
     jPanel1Layout.setVerticalGroup(
         jPanel1Layout
@@ -211,6 +224,26 @@ public final class mystationdata extends javax.swing.JFrame {
                                 jLabel24,
                                 javax.swing.GroupLayout.PREFERRED_SIZE,
                                 14,
+                                javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addGroup(
+                        jPanel1Layout
+                            .createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(gtsTtaaiiLabel)
+                            .addComponent(
+                                gtsTtaaii,
+                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE,
+                                javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addGroup(
+                        jPanel1Layout
+                            .createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(gtsCcccLabel)
+                            .addComponent(
+                                gtsCccc,
+                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE,
                                 javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
 
@@ -1465,6 +1498,15 @@ public final class mystationdata extends javax.swing.JFrame {
     boolean doorgaan = true;
     String info = "";
 
+    GtsHeading heading;
+    try {
+      heading = new GtsHeading(gtsTtaaii.getText(), gtsCccc.getText());
+    } catch (IllegalArgumentException ex) {
+      JOptionPane.showMessageDialog(
+          this, ex.getMessage(), main.APPLICATION_NAME + " error", JOptionPane.WARNING_MESSAGE);
+      return;
+    }
+
     /* read meta data components */
     main.ship_name = jTextField1.getText().trim();
     main.imo_number = jTextField2.getText().trim();
@@ -1765,6 +1807,7 @@ public final class mystationdata extends javax.swing.JFrame {
     }
 
     if (doorgaan == true) {
+      main.gtsHeading = heading;
       // Save settings to the configuration files.
       main.schrijf_configuratie_regels();
 
@@ -1852,6 +1895,9 @@ public final class mystationdata extends javax.swing.JFrame {
     jTextField2.setText(main.imo_number.trim());
     // station ID (SOT ID)
     jTextField10.setText(main.station_ID.trim());
+    GtsHeading heading = main.gtsHeading;
+    gtsTtaaii.setText(heading.ttaaii());
+    gtsCccc.setText(heading.cccc());
     // wind meta data
     if (main.wind_source.trim().indexOf("estimated") != -1) jRadioButton1.setSelected(true);
     else if ((main.wind_source.trim().indexOf("measured") != -1)
@@ -2000,6 +2046,10 @@ public final class mystationdata extends javax.swing.JFrame {
   private javax.swing.JRadioButton jRadioButton9;
   private javax.swing.JScrollPane jScrollPane2;
   private javax.swing.JSeparator jSeparator1;
+  private javax.swing.JLabel gtsTtaaiiLabel;
+  private javax.swing.JTextField gtsTtaaii;
+  private javax.swing.JLabel gtsCcccLabel;
+  private javax.swing.JTextField gtsCccc;
   private javax.swing.JTextField jTextField1;
   private javax.swing.JTextField jTextField10;
   private javax.swing.JTextField jTextField2;

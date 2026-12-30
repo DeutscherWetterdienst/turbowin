@@ -203,6 +203,8 @@
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Component id="gtsTtaaiiLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                      <Component id="gtsCcccLabel" alignment="0" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel2" alignment="0" max="32767" attributes="0"/>
                       <Component id="jLabel24" alignment="0" min="-2" pref="67" max="-2" attributes="0"/>
                       <Component id="jLabel1" alignment="0" max="32767" attributes="0"/>
@@ -211,6 +213,8 @@
                   <Group type="103" groupAlignment="1" max="-2" attributes="0">
                       <Component id="jTextField1" pref="335" max="32767" attributes="1"/>
                       <Component id="jTextField2" alignment="1" max="32767" attributes="1"/>
+                      <Component id="gtsTtaaii" alignment="1" max="32767" attributes="0"/>
+                      <Component id="gtsCccc" alignment="1" max="32767" attributes="0"/>
                       <Component id="jTextField10" alignment="1" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
@@ -234,6 +238,16 @@
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="jTextField10" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel24" alignment="3" min="-2" pref="14" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="gtsTtaaiiLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="gtsTtaaii" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="gtsCcccLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="gtsCccc" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="32767" attributes="0"/>
               </Group>
@@ -261,6 +275,26 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="station ID*"/>
           </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="gtsTtaaiiLabel">
+          <Properties>
+            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+              <ComponentRef name="gtsTtaaii"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="GTS TTAAii"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="gtsTtaaii">
+        </Component>
+        <Component class="javax.swing.JLabel" name="gtsCcccLabel">
+          <Properties>
+            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+              <ComponentRef name="gtsCccc"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="GTS CCCC"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="gtsCccc">
         </Component>
       </SubComponents>
     </Container>

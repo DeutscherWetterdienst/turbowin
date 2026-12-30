@@ -17,6 +17,7 @@ final class Fm13DesktopEmailWorkflow {
   static void start() {
     // This function called by: Output_obs_by_email_all()
 
+    String bulletin = gtsHeading.prependTo(obs_write, DateTimeModel.YY_code, DateTimeModel.GG_code);
     new SwingWorker<Void, Void>() {
       @Override
       protected Void doInBackground() throws Exception {
@@ -50,7 +51,7 @@ final class Fm13DesktopEmailWorkflow {
             // "&body=" + obs_write;
             String mail_txt =
                 ObservationEmailComposer.buildMailText(
-                    obs_email_recipient, obs_email_cc, obs_email_subject_new, obs_write);
+                    obs_email_recipient, obs_email_cc, obs_email_subject_new, bulletin);
 
             URI uriMailTo = null;
             try {
@@ -116,14 +117,14 @@ final class Fm13DesktopEmailWorkflow {
                     + "&subject="
                     + obs_email_subject_new
                     + "&body="
-                    + UrlUtils.urlEncode(obs_write);
+                    + UrlUtils.urlEncode(bulletin);
           } else {
             mail_txt =
                 obs_email_recipient
                     + "?subject="
                     + obs_email_subject_new
                     + "&body="
-                    + UrlUtils.urlEncode(obs_write);
+                    + UrlUtils.urlEncode(bulletin);
           }
 
           // if (amos_mail) // DO NOT USE %0A for carriage returns and %20 for spaces [so NOT
